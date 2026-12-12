@@ -114,7 +114,7 @@ O Sommuvie tem duas partes:
 
 Quando sai uma versão nova da interface, **não é preciso baixar nada**. Abra **Sobre o aplicativo › Buscar atualização**. O app consulta esta página, baixa só a interface nova, confere a assinatura do pacote e pede para reabrir. Login, perfil e preferências continuam como estavam. O app também procura sozinho, de tempos em tempos.
 
-Às vezes uma versão precisa de uma base nova (por exemplo, um recurso do aparelho que a interface sozinha não resolve). Nesse caso, ao tocar em **Buscar atualização**, o app avisa na hora:
+Às vezes uma versão precisa de uma base nova (por exemplo, um recurso do aparelho que a interface sozinha não resolve). A partir da versão 0.10.2, ao tocar em **Buscar atualização**, o app avisa na hora:
 
 > **Versão X disponível.** Esta versão precisa ser instalada de novo pelo arquivo (`.apk` ou `.wgt`). Baixe em github.com/sunshineAle/sommuvie/releases.
 
