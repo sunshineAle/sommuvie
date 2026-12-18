@@ -1,0 +1,15 @@
+name: Dúvida ou dica
+description: Uma pergunta sobre o uso do Sommuvie, ou uma dica para outras pessoas.
+title: "[Dúvida] "
+labels: ["dúvida"]
+body:
+  - type: textarea
+    id: texto
+    attributes:
+      label: Conte aqui
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do Sommuvie (se souber)
