@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/imagens/capa.gif" alt="Sommuvie: filmes, séries e música do seu Jellyfin, na TV" width="100%">
+  <img src="docs/imagens/capa.gif" alt="Sommuvie Filmes e Séries: filmes e séries do seu Jellyfin, na TV" width="100%">
 </p>
 
 <p align="center">
@@ -14,7 +14,9 @@
   <a href="USAGE.md">Uso e licença</a>
 </p>
 
-O **Sommuvie** é um aplicativo para TV que mostra a biblioteca do seu servidor **Jellyfin**: filmes, séries e música, com navegação pensada para o controle remoto. Funciona na **Samsung (Tizen)** e no **Android TV**.
+O **Sommuvie Filmes e Séries** é um aplicativo para TV que mostra os filmes e as séries do seu servidor **Jellyfin**, com navegação pensada para o controle remoto. Funciona na **Samsung (Tizen)** e no **Android TV**.
+
+> **Procura música?** A música vai ganhar um app próprio, o **Sommuvie Música**, com página própria aqui no GitHub (em breve).
 
 > **Em desenvolvimento.** As versões publicadas ficam em [Versões e downloads](https://github.com/sunshineAle/sommuvie/releases). O Sommuvie é independente e **não é afiliado nem endossado pelo Jellyfin**.
 
@@ -27,7 +29,7 @@ O **Sommuvie** é um aplicativo para TV que mostra a biblioteca do seu servidor 
   </tr>
   <tr>
     <td width="50%"><img src="docs/imagens/series.gif" alt="Página de uma série com temporadas e episódios" width="100%"><br><b>Séries</b>: temporadas, episódios e de onde você parou.</td>
-    <td width="50%"><img src="docs/imagens/musica.gif" alt="Modo Música com tocador" width="100%"><br><b>Música</b>: um modo próprio, com álbuns, rádios e as mais ouvidas.</td>
+    <td width="50%"><img src="docs/imagens/busca.gif" alt="Busca com teclado na tela e resultados" width="100%"><br><b>Busca</b>: teclado na tela, filtros prontos e resultados enquanto você digita.</td>
   </tr>
 </table>
 

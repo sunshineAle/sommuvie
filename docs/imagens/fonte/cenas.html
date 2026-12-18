@@ -98,6 +98,30 @@ html,body{margin:0;background:var(--bg);color:var(--t);font:16px/1.5 var(--body)
 .snow{position:absolute;right:10px;top:10px;font:600 14px var(--body);background:rgba(80,185,220,.9);color:#101318;padding:2px 10px;border-radius:10px}
 .spr{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(16,19,24,.6)}.spr b{display:block;height:100%;background:linear-gradient(90deg,#7866D8,#50B9DC)}
 .stt{margin-top:10px;font:600 18px/1.2 var(--body);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.smn{font-size:15px;color:var(--mut);margin-top:2px}
+/* busca (31.6) */
+.sv{position:absolute;left:0;right:0;top:92px;height:988px;overflow:hidden}
+.sl{position:absolute;left:96px;top:14px;bottom:0;width:400px;transition:transform .35s cubic-bezier(.22,.7,.2,1),opacity .35s}
+.sv.wide .sl{transform:translateX(-420px);opacity:0}
+.fld{height:60px;border-radius:14px;background:#252B35;display:flex;align-items:center;padding:0 20px;font-size:24px;gap:14px;white-space:nowrap}
+.fld .ph{color:rgba(243,245,248,.36)}.fld .caret{width:2px;height:28px;background:#50B9DC;animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.kb{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:14px}
+.key{height:44px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:500;color:var(--mut);transition:background .12s,color .12s}
+.key.w{grid-column:span 2;font-size:17px;background:rgba(37,43,53,.6)}
+.key.f{background:var(--fg);color:var(--t)}
+.fcl{position:absolute;left:0;right:0;top:436px;bottom:0;overflow:hidden}
+.flt{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.chip{height:44px;padding:0 18px;border-radius:22px;font-size:20px;font-weight:500;color:var(--mut);background:rgba(37,43,53,.7);line-height:44px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chip.sel{color:var(--t);background:rgba(120,102,216,.3)}
+.sr{position:absolute;left:546px;right:96px;top:0;bottom:0;overflow:hidden;transition:left .35s cubic-bezier(.22,.7,.2,1)}
+.sv.wide .sr{left:96px}
+.stl{height:56px;padding-top:14px;font:600 28px var(--body);white-space:nowrap}
+.stl small{font:500 18px var(--body);color:rgba(243,245,248,.36);margin-left:14px}
+.scl{position:absolute;left:-16px;right:-16px;top:56px;bottom:0;overflow:hidden;padding:16px}
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.sv.wide .sg{grid-template-columns:repeat(6,1fr)}
+.sgi{position:relative;height:0;padding-top:160%;border-radius:24px;background-size:cover;background-position:center;transition:box-shadow .3s,transform .3s}
+.sgi.f{box-shadow:0 14px 36px rgba(0,0,0,.55),0 0 0 3px rgba(120,102,216,.85);transform:scale(1.07);z-index:2}
 /* música */
 .short{display:flex;gap:16px}
 .short div{flex:none;width:420px;height:116px;border-radius:16px;background:rgba(37,43,53,.72);display:flex;align-items:center;gap:16px;padding:0 12px;font:600 21px var(--body);transition:box-shadow .25s}
@@ -218,6 +242,30 @@ SC.series=async()=>{
   for(const i of [4,3,2]){setE(i);await wait(600)}
   await wait(1200)};
 
+/* 5. Busca: teclado na tela, filtros e resultados (31.6) */
+SC.busca=async()=>{
+  drawTop("principal","",{rest:true,scr:true,focus:-1});
+  document.querySelectorAll("#nav .it.ic")[0].classList.add("sel");
+  const ALL=["Órbita Baixa","Maré de Vidro","Os Cartógrafos","Sinal Fraco","Rota 47","Céu de Ferro","Mar Aberto","Vale do Eco","Luz de Inverno","Marte Azul","Ponte Norte","Kaze no Mori","Cais 9","Mareio","Serra Azul","Duna Branca"];
+  const rows=[["espaço","apagar","limpar"],..."abcdefghijklmnopqrstuvwxyz0123456789".match(/.{6}/g).map(r=>r.split(""))];
+  const filt=["Tudo","Favoritos","Animes","Em andamento","Já assistidos","Coleções","Minha lista","Ação","Aventura","Comédia","Drama","Ficção científica"];
+  let q="",kr=1,kc=0;
+  $("#pg").innerHTML=`<div class="sv" id="sv"><div class="sl"><div class="fld" id="fld"></div><div class="kb" id="kb"></div><div class="fcl"><div class="flt">${filt.map((f,i)=>`<div class="chip${i===0?" sel":""}">${f}</div>`).join("")}</div></div></div><div class="sr"><div class="stl" id="stl"></div><div class="scl"><div class="sg" id="sg"></div></div></div></div>`;
+  const drawKb=(foc=true)=>{$("#kb").innerHTML=rows.map((r,ri)=>r.map((k,ci)=>`<div class="key${ri===0?" w":""}${foc&&ri===kr&&ci===kc?" f":""}">${k}</div>`).join("")).join("")};
+  const res=()=>q?ALL.filter(t=>t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(q)):ALL;
+  const draw=(gi=-1)=>{$("#fld").innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(243,245,248,.5)" stroke-width="2.2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>`+(q?`<span>${q}</span>`:`<span class="ph">Buscar títulos</span>`)+`<span class="caret"></span>`;
+    const r=res();$("#stl").innerHTML=(q?`Resultados para “${q}”`:"Sugestões")+`<small>${r.length} títulos</small>`;
+    $("#sg").innerHTML=r.map((t,i)=>`<div class="sgi${i===gi?" f":""}" style='background-image:${art(ALL.indexOf(t)*13+5,(ALL.indexOf(t)*41+200)%360,false)}'></div>`).join("")};
+  const go=async(r,c)=>{while(kr!==r||kc!==c){if(kr<r)kr++;else if(kr>r)kr--;else if(kc<c)kc++;else kc--;if(kc>=rows[kr].length)kc=rows[kr].length-1;drawKb();await wait(170)}};
+  const pos=ch=>{for(let r=1;r<rows.length;r++){const c=rows[r].indexOf(ch);if(c>=0)return[r,c]}};
+  drawKb();draw();await wait(1400);
+  for(const ch of "mar"){const [r,c]=pos(ch);await go(r,c);await wait(250);q+=ch;draw();await wait(650)}
+  await wait(900);
+  drawKb(false);$("#sv").classList.add("wide");draw(0);await wait(1000);
+  for(const i of [1,2,3]){draw(i);await wait(800)}
+  for(const i of [2,1,0]){draw(i);await wait(500)}
+  $("#sv").classList.remove("wide");drawKb();draw();await wait(1500)};
+
 /* 4. Música: Para você com tocador e barras animadas */
 SC.musica=async()=>{
   drawTop("musica","pv",{rest:true,playing:true});
@@ -239,7 +287,7 @@ SC.musica=async()=>{
 SC.capa=async()=>{
   $("#top").remove();
   $("#st").style.width=W0*1.5+"px";$("#st").style.height=H0*1.5+"px";
-  $("#pg").innerHTML=`<div class="capa" style="height:${H0*1.5}px;width:${W0*1.5}px"><div class="ph" style='background-image:${art(238,238,true)}'></div><div class="fade"></div><div class="tx"><div class="lg">Som<b>muvie</b></div><div class="sub">Filmes, séries e música do seu Jellyfin, na TV.</div><div class="chips"><span>Samsung Tizen</span><span>Android TV</span><span>Controle remoto</span></div></div></div>`;
+  $("#pg").innerHTML=`<div class="capa" style="height:${H0*1.5}px;width:${W0*1.5}px"><div class="ph" style='background-image:${art(238,238,true)}'></div><div class="fade"></div><div class="tx"><div class="lg">Som<b>muvie</b></div><div class="sub">Filmes e séries do seu Jellyfin, na TV.</div><div class="chips"><span>Samsung Tizen</span><span>Android TV</span><span>Controle remoto</span></div></div></div>`;
   await wait(6000)};
 
 function fit(){$("#st").style.transform=`scale(${SCENE==="capa"?1/1.5:W0/1920})`}
