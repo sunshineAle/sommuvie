@@ -321,6 +321,35 @@ SC.capamusica=async()=>{
   $("#pg").innerHTML=`<div class="capa" style="height:${H0*1.5}px;width:${W0*1.5}px"><div class="tx"><div class="lgr">${MM4}<div class="lgw">${WM4}<div class="sub2" style="color:#9A8BF0">música</div></div></div><div class="sub">As músicas e os clipes do seu Jellyfin, na TV.</div><div class="chips"><span>Samsung Tizen</span><span>Android TV</span><span>Em breve</span></div></div></div>`;
   await wait(1500)};
 
+/* Página inicial: abertura da família */
+SC.hero=async()=>{
+  $("#top").remove();
+  $("#st").style.width=W0*1.5+"px";$("#st").style.height=H0*1.5+"px";
+  $("#pg").innerHTML=`<div class="capa" style="height:${H0*1.5}px;width:${W0*1.5}px"><div class="ph" style='background-image:${art(150,170,true)}'></div><div class="fade" style="background:radial-gradient(ellipse 75% 95% at 50% 50%,rgba(11,16,20,.88),rgba(11,16,20,.35) 75%),linear-gradient(0deg,rgba(11,16,20,.9),rgba(11,16,20,0) 45%)"></div>
+   <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="lgr">${MM}<div class="lgw">${WM}</div></div><div class="sub" style="margin-top:30px">Filmes, séries e música do seu Jellyfin, na TV.</div><div class="chips"><span>Samsung Tizen</span><span>Android TV</span><span>Controle remoto</span><span>Código aberto</span></div></div></div>`;
+  await wait(6000)};
+/* Cartão de cada app (imagem estática, fundo escuro próprio) */
+SC.cartao=async()=>{
+  $("#top").remove();
+  const q=new URLSearchParams(location.search),m=q.get("app")==="musica";
+  $("#st").style.width=W0*1.5+"px";$("#st").style.height=H0*1.5+"px";$("#st").style.background="transparent";document.body.style.background="transparent";
+  $("#pg").innerHTML=`<div style="width:${W0*1.5}px;height:${H0*1.5}px;border-radius:44px;overflow:hidden;position:relative;background:#0B1014">
+   ${m?"":`<div class="fita" style="position:absolute;right:-4%;top:-20%;width:62%;height:140%;background:url(fita12-card.png) center/contain no-repeat;opacity:.55"></div>`}
+   ${m?`<svg style="position:absolute;right:-2%;top:-22%;height:144%;opacity:.6" viewBox="0 0 200 200"><defs><linearGradient id="vq" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#50B9DC"/><stop offset="1" stop-color="#7866D8"/></linearGradient></defs><circle cx="100" cy="100" r="96" fill="#12181E" stroke="rgba(243,245,248,.16)" stroke-width="1"/>${[88,80,72,64,56,48].map(r=>`<circle cx="100" cy="100" r="${r}" fill="none" stroke="rgba(243,245,248,.07)" stroke-width=".8"/>`).join("")}<circle cx="100" cy="100" r="34" fill="url(#vq)" opacity=".85"/><circle cx="100" cy="100" r="4" fill="#0B1014"/><path d="M28 60 A80 80 0 0 1 60 24" stroke="rgba(243,245,248,.25)" stroke-width="2" fill="none" stroke-linecap="round"/></svg>`:""}
+   <div style="position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,16,20,.96) 0,rgba(11,16,20,.75) 45%,rgba(11,16,20,0) 80%)"></div>
+   <div style="position:absolute;left:110px;top:50%;transform:translateY(-50%)"><div class="lgr">${m?MM4:MM}<div class="lgw">${m?WM4:WM}<div class="sub2" style="color:${m?"#9A8BF0":"#22A884"}">${m?"música":"filmes e séries"}</div></div></div>
+   <div class="sub" style="font-size:34px;margin-top:28px">${m?"Álbuns, artistas, playlists, rádios, letras e clipes.":"Destaques, Continuar assistindo, temporadas e busca."}</div></div></div>`;
+  await wait(1200)};
+/* Botões */
+SC.botao=async()=>{
+  $("#top").remove();
+  const q=new URLSearchParams(location.search),k=q.get("k"),t=q.get("t");
+  document.body.style.background="transparent";$("#st").style.background="transparent";$("#st").style.transform="none";
+  const bg={f:"linear-gradient(105deg,#22A884,#3DB293 40%,#A47AF7)",m:"linear-gradient(105deg,#50B9DC,#7866D8)",n:"#1E2630",d:"#2A313B"}[k];
+  const col=k==="d"?"rgba(243,245,248,.55)":"#F3F5F8";
+  $("#pg").innerHTML=`<div id="btn" style="display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 30px;border-radius:28px;background:${bg};color:${col};font:600 21px var(--body);white-space:nowrap;box-shadow:inset 0 0 0 1px rgba(243,245,248,.10)">${t}</div>`;
+  await wait(400)};
+
 function fit(){$("#st").style.transform=`scale(${SCENE==="capa"?1/1.5:W0/1920})`}
 fit();
 window.done=false;
